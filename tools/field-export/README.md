@@ -1,5 +1,7 @@
 # 图层字段清单导出工具（field-export）
 
+> 水印 · 仅供学习参考 ｜ 个人研究整理 · 非真实项目案例 · 请勿商用
+
 把 FileGDB（`.gdb`）和 Shapefile（`.shp`）里**所有图层的所有字段**的名称、别名、类型、长度等信息一次性导出为 CSV，用于编数据字典、字段对照、数据入仓核查。
 
 - **纯 Python 标准库**解析，**运行环境不需要 ArcGIS / GDAL**。
@@ -44,7 +46,7 @@ python field_export.py D:\data\成果.gdb D:\data\界线.shp -o D:\out\字段清
 | 序号 | 数据源序号（同一数据源的图层共用） |
 | 数据源 | gdb 目录名或 shp 文件名 |
 | 数据源类型 | FileGDB / Shapefile |
-| 图层名 | 要素类、属性表名称（gdb 中为真实图层名，非文件名） |
+| 图层名 | 要素类、属性表名称（gdb 中为图层原名，非文件名） |
 | 数据类型 | 要素类 / 属性表 / 栅格数据集 / 栅格内部表 |
 | 几何类型 | esriGeometryPolygon、PolygonZ 等；属性表为空 |
 | 记录数 | 要素 / 记录总数 |
@@ -63,7 +65,7 @@ python field_export.py D:\data\成果.gdb D:\data\界线.shp -o D:\out\字段清
 
 - **FileGDB**：直接解析 `.gdbtable` 二进制。图层清单来自 `GDB_SystemCatalog`，记录位置由 `.gdbtablx` 索引精确定位（行号 + 1 即表 ID，也就是 `a%08x` 文件名编号），因此能自动排除「图层已删除但物理文件残留」的垃圾表。字段名与别名在表定义区以 UTF-16LE 存储，逐一还原。
 - **Shapefile**：解析 100 字节主文件头得几何类型，解析 `.dbf` 头与字段描述符得字段。编码按 `.cpg` 判断，缺省按 GBK 处理。Shapefile 本身没有字段别名概念，如存在 `.shp.xml` 元数据则从中补读别名。
-- 已在 4 个 gdb（275 个字段）上与 ArcGIS Pro 的 `arcpy.Describe` 逐字段比对，字段名、别名、类型一致。
+- 已在练习用的 4 个 gdb（275 个字段）上与 ArcGIS Pro 的 `arcpy.Describe` 逐字段比对，字段名、别名、类型一致。
 
 ## 限制
 
@@ -82,3 +84,7 @@ python field_export.py D:\data\成果.gdb D:\data\界线.shp -o D:\out\字段清
 ## 许可
 
 MIT
+
+---
+
+> 水印 · 仅供学习参考 ｜ 个人研究整理 · 非真实项目案例 · 请勿商用 ｜ 转载请注明出处
