@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# 水印：仅供学习参考 ｜ 个人研究整理 · 非真实项目案例 · 请勿商用
 """FileGDB (.gdb) 字段元数据解析 —— 纯标准库实现，无需 arcpy / GDAL。
 
 原理参照 GDAL OpenFileGDB 驱动对 .gdbtable / .gdbtablx 的解析：
