@@ -1,5 +1,7 @@
 # 矢量数据合规检查工具（vector-compliance-check）
 
+> 水印 · 仅供学习参考 ｜ 个人研究整理 · 非真实项目案例 · 请勿商用
+
 递归扫描一个目录（可多层嵌套）下的所有 FileGDB（`.gdb`）与 Shapefile（`.shp`），逐个图层检查 **坐标系** 与 **字段** 是否符合入仓要求，输出可直接翻阅的 Excel 报告与 4 张 CSV。
 
 - 纯 Python 标准库解析 FileGDB / Shapefile，**不需要 ArcGIS / GDAL**。
@@ -138,7 +140,7 @@ ArcGIS 自带字段 `OBJECTID`、`Shape`、`Shape_Length`、`Shape_Area` 视为�
 
 - **FileGDB**：解析 `.gdbtable` 二进制。图层清单取 `GDB_SystemCatalog`，用 `.gdbtablx` 索引精确定位记录（行号 + 1 即表 ID，也即 `a%08x` 文件名编号），自动排除「图层已删除但物理文件残留」的垃圾表；字段名、别名在表定义区以 UTF-16LE 存储；几何字段定义里紧跟标志位的 UTF-16LE 文本即空间参考 WKT。
 - **Shapefile**：解析 100 字节主文件头得几何类型与范围，解析 `.dbf` 头与字段描述符得字段；编码按 `.cpg` 判断，缺省按 GBK；如存在 `.shp.xml` 则补读字段别名。
-- 已用 ArcGIS Pro 构造的 11 个测试图层（地方2000 / 国家2000地理 / 西安80 / 无坐标系 / 乱码别名 / 中英不对应 / 命名不规范 / 无 prj / 无 cpg / prj 与坐标错配）逐项验证判定结果；并在真实行政区划数据上跑通。
+- 已用 ArcGIS Pro 构造的 11 个测试图层（地方2000 / 国家2000地理 / 西安80 / 无坐标系 / 乱码别名 / 中英不对应 / 命名不规范 / 无 prj / 无 cpg / prj 与坐标错配）逐项验证判定结果；并在行政区划练习数据上跑通。
 
 ## 限制
 
@@ -162,3 +164,7 @@ ArcGIS 自带字段 `OBJECTID`、`Shape`、`Shape_Length`、`Shape_Area` 视为�
 ## 许可
 
 MIT
+
+---
+
+> 水印 · 仅供学习参考 ｜ 个人研究整理 · 非真实项目案例 · 请勿商用 ｜ 转载请注明出处
