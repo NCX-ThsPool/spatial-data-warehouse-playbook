@@ -1,5 +1,12 @@
 # -*- coding: utf-8 -*-
-# 水印：仅供学习参考 ｜ 个人研究整理 · 非真实项目案例 · 请勿商用
+# -----------------------------------------------------------------------------
+# 项目：spatial-data-warehouse-study-notes（数据仓学习笔记 · 配套练习工具）
+# 作者 / 维护：NCX-ThsPool  (https://github.com/NCX-ThsPool)
+# 仓库：https://github.com/NCX-ThsPool/spatial-data-warehouse-study-notes
+# 声明：个人学习研究用途的非官方示例代码，按“现状”提供，不构成任何明示或暗示
+#       的担保，亦不代表任何单位或项目立场；使用、修改与再分发请保留本标识。
+# 水印 · 仅供学习参考 ｜ 个人研究整理 · 非真实项目案例 · 请勿商用
+# -----------------------------------------------------------------------------
 """矢量数据合规检查工具
 
 递归扫描一个目录下的所有 .gdb / .shp，逐个图层检查：
@@ -29,7 +36,7 @@ if sys.stdout is None:
 if sys.stderr is None:
     sys.stderr = open(os.devnull, "w", encoding="utf-8")
 
-APP_NAME = "矢量数据合规检查工具"
+APP_NAME = "矢量数据合规检查工具（学习参考版）"
 VERSION = "1.0"
 
 KIND_CN = {
