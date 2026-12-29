@@ -1,0 +1,11 @@
+本仓库内容按以下许可发布：
+
+1. 文档、模板与说明性内容（`docs/`、`templates/`、根目录 `README.md` 等）
+   —— 知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）
+   许可全文：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+   摘要：可自由复制、传播、改编，须署名、注明出处并采用相同许可，不得用于商业目的。
+
+2. 工具代码（`tools/` 目录下的所有源代码）
+   —— MIT License，见 `tools/LICENSE`。
+
+如需商业使用，请另行取得作者许可。
