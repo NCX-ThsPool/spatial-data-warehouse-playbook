@@ -1,8 +1,20 @@
 # -*- coding: utf-8 -*-
-# 水印：仅供学习参考 ｜ 个人研究整理 · 非真实项目案例 · 请勿商用
+# -----------------------------------------------------------------------------
+# 项目：spatial-data-warehouse-study-notes（数据仓学习笔记 · 配套练习工具）
+# 作者 / 维护：NCX-ThsPool  (https://github.com/NCX-ThsPool)
+# 仓库：https://github.com/NCX-ThsPool/spatial-data-warehouse-study-notes
+# 声明：个人学习研究用途的非官方示例代码，按“现状”提供，不构成任何明示或暗示
+#       的担保，亦不代表任何单位或项目立场；使用、修改与再分发请保留本标识。
+# 水印 · 仅供学习参考 ｜ 个人研究整理 · 非真实项目案例 · 请勿商用
+# -----------------------------------------------------------------------------
 """检查结果输出：Excel 报告（openpyxl，可选）+ 一组 CSV（零依赖兜底）。"""
 import csv
 import os
+
+TOOL_ID = "spatial-data-warehouse-study-notes / vector-compliance-check"
+TOOL_AUTHOR = "NCX-ThsPool"
+TOOL_URL = "https://github.com/NCX-ThsPool/spatial-data-warehouse-study-notes"
+WATERMARK = "水印 · 仅供学习参考 ｜ 个人研究整理 · 非真实项目案例 · 请勿商用 ｜ " + TOOL_URL
 
 LAYER_COLUMNS = [
     "数据源序号", "数据源", "数据源类型", "相对路径", "图层名", "数据类型", "几何类型", "记录数",
@@ -71,6 +83,11 @@ def write_csvs(out_dir, prefix, layer_rows, field_rows, issue_rows, crs_rows):
         p = os.path.join(out_dir, "%s_%s.csv" % (prefix, title))
         write_csv(p, cols, rows)
         paths.append(p)
+    # 输出目录附带水印说明（不写入 CSV 数据区，避免影响解析）
+    wm_path = os.path.join(out_dir, "水印声明.txt")
+    with open(wm_path, "w", encoding="utf-8") as fh:
+        fh.write("本目录结果文件由 %s 生成\n作者：%s\n%s\n" % (TOOL_ID, TOOL_AUTHOR, WATERMARK))
+    paths.append(wm_path)
     return paths
 
 
@@ -181,7 +198,10 @@ def write_xlsx(path, meta, stats, layer_rows, field_rows, issue_rows, crs_rows):
         ("检查目录", meta.get("root", "")),
         ("报告文件", meta.get("name", "")),
         ("工具", meta.get("tool", "")),
+        ("工具标识", "%s（作者：%s）" % (TOOL_ID, TOOL_AUTHOR)),
+        ("项目主页", TOOL_URL),
         ("判定口径", "坐标系：国家2000 / 地方2000 / 无坐标系 / 其他；字段：乱码、中英文对应、命名与语义"),
+        ("水印声明", WATERMARK),
     ]
     r = 3
     for k, v in info_rows:
