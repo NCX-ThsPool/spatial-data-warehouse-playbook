@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# 水印：仅供学习参考 ｜ 个人研究整理 · 非真实项目案例 · 请勿商用
 """检查结果输出：Excel 报告（openpyxl，可选）+ 一组 CSV（零依赖兜底）。"""
 import csv
 import os
